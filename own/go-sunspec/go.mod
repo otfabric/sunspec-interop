@@ -3,7 +3,7 @@ module github.com/otfabric/sunspec-interop/own/go-sunspec
 go 1.26.0
 
 require (
-	github.com/otfabric/go-modbus v1.25.0
+	github.com/otfabric/go-modbus v1.31.0
 	github.com/otfabric/go-sunspec v0.14.0
 )
 
