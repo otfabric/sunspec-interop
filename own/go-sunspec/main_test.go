@@ -4,6 +4,7 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net"
 	"os"
@@ -130,6 +131,27 @@ func TestUsage(t *testing.T) {
 		if code := run(args); code != exitUsage {
 			t.Errorf("%v: exit %d, want %d", args, code, exitUsage)
 		}
+	}
+}
+
+// A --timeout above go-modbus's MaxTimeout (10 min, go-modbus v1.32.0 and
+// later) fails as a connection failure with go-modbus's configuration error,
+// before anything is dialled. Up to go-modbus v1.31.0 it dialled.
+func TestTimeoutAboveTheModbusCap(t *testing.T) {
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	port := ln.Addr().(*net.TCPAddr).Port
+	_ = ln.Close()
+	_, _, kind, err := connect("127.0.0.1", port, 1, modbus.MaxTimeout+time.Second)
+	var ce *modbus.ConfigurationError
+	if kind != "connect" || !errors.As(err, &ce) || ce.Field != "Timeout" {
+		t.Errorf("connect with a timeout above MaxTimeout: kind %q, %v; want connect and a ConfigurationError for Timeout", kind, err)
+	}
+	over := strconv.FormatFloat(modbus.MaxTimeout.Seconds()+1, 'f', -1, 64)
+	if code := run([]string{"client", "scan", "--host", "127.0.0.1", "--port", strconv.Itoa(port), "--timeout", over}); code != exitConnect {
+		t.Errorf("--timeout %s: exit %d, want %d", over, code, exitConnect)
 	}
 }
 
