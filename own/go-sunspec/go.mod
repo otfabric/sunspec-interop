@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/otfabric/go-modbus v1.35.0
-	github.com/otfabric/go-sunspec v0.17.0
+	github.com/otfabric/go-sunspec v0.20.0
 )
 
 require github.com/otfabric/go-serial v0.7.0 // indirect
