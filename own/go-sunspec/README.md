@@ -104,8 +104,11 @@ make -f own/go-sunspec/Makefile image smoke interop VERSION=dev  # against refer
   v0.17.0 (go-modbus v1.32.0) a value above 600 s (go-modbus's `MaxTimeout`)
   ends with exit 3 and go-modbus's configuration error, before anything is
   sent. Images of earlier versions accepted it. The harness passes at most a
-  few seconds. go-sunspec v0.15.0 to v0.17.0 change nothing else the adapter
-  uses: it sets no `OnEvent`, `Update`, retry policy or server decision hook.
+  few seconds. go-sunspec v0.15.0 to v0.20.0 change nothing else the adapter
+  uses: it sets no `OnEvent`, `Update`, retry policy or server decision hook,
+  and it starts its go-modbus server itself on `tcp://`, not through
+  `Serve`, so the serial and datagram framings `Serve` accepts since v0.19.0
+  do not reach it.
 - `print-registers` reads the served map back through the `Server`'s own
   request handler.
 - A fixture is read through an `os.Root` of its directory, regular files of up
