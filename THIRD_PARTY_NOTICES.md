@@ -49,7 +49,7 @@ uses. Both cB-Sigma modules are published as git tags, without GitHub releases.
 
 | Component | Version | Licence | Source |
 |-----------|---------|---------|--------|
-| pysunspec2 | 1.3.7 (wheel `sha256:4bc5029ac2ee9ec8ea7bf7e4623c0fc269244c2f0292b2b7dca8588a4287eeeb`) | Apache-2.0 | https://github.com/sunspec/pysunspec2 |
+| pysunspec2 | 1.3.8 (wheel `sha256:ba5de9917ef2a68043828bcac65131ac6d2410f8664b6f897f0d2986819885ec`) | Apache-2.0 | https://github.com/sunspec/pysunspec2 |
 | pyserial | 3.5 (wheel `sha256:c4451db6ba391ca6ca299fb3ec7bae67a5c55dde170964c7a14ceefec02f2cf0`) | BSD-3-Clause | https://github.com/pyserial/pyserial |
 | CPython | 3.14.8 | PSF-2.0 | https://www.python.org |
 | Adapter | this repository, `adapters/pysunspec2/` | MIT | https://github.com/otfabric/sunspec-interop |

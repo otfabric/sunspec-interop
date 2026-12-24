@@ -1,6 +1,6 @@
 # Compatibility
 
-No known differences. The self-test of every release runs every client against every device, pysunspec2 1.3.7 and cB-Sigma (sunspec v0.3.0, sunspec-sim v0.3.0), on amd64 and arm64, and all cases pass; `results.json` of a run is its evidence. Only a consumer's own suite shows anything about that consumer.
+No known differences. The self-test of every release runs every client against every device, pysunspec2 1.3.8 and cB-Sigma (sunspec v0.3.0, sunspec-sim v0.3.0), on amd64 and arm64, and all cases pass; `results.json` of a run is its evidence. Only a consumer's own suite shows anything about that consumer.
 
 ## pysunspec2 and cB-Sigma
 
@@ -20,8 +20,8 @@ Where their clients differ:
 
 ## Upstream observations
 
-- pysunspec2 1.3.7 has no Modbus server, and the wheel of its dependency pyserial 3.5 carries no licence file.
-- pysunspec2 1.3.7: a point of a group has no `write()` of its own (only top-level points are client points); the adapter writes it through its group (`Group.write`).
+- pysunspec2 1.3.8 has no Modbus server, and the wheel of its dependency pyserial 3.5 carries no licence file.
+- pysunspec2 1.3.8: a point of a group has no `write()` of its own (only top-level points are client points); the adapter writes it through its group (`Group.write`).
 - cB-Sigma sunspec and sunspec-sim are tagged on GitHub without releases; the pins are tags and their commits.
 - cB-Sigma's `Find` tries 40000, 50000, 0 and then neighbouring addresses; the adapter calls `FindAt` with the contract's order.
 - `scan` tries base addresses 40000, 0 and 50000 in that order.
