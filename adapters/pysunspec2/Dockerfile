@@ -13,7 +13,7 @@
 # Docker Hub's pull rate limit (see the Makefile).
 ARG BASE_REGISTRY=docker.io/library
 # python:3.14.8-slim-trixie, multi-arch index (linux/amd64 and linux/arm64).
-ARG PYTHON_DIGEST=sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170
+ARG PYTHON_DIGEST=sha256:fbecd461fc72d21b2143c6eaba25143738079154a6d0ea3da3aec724f50eed4a
 
 # ---------------------------------------------------------------------------
 # Stage 1: pysunspec2 from PyPI, the adapter, byte-compiled
@@ -25,7 +25,7 @@ FROM ${BASE_REGISTRY}/python:3.14.8-slim-trixie@${PYTHON_DIGEST} AS build
 # another release cannot be known here, so it is installed without hash
 # checking, and the hash of what was downloaded is what print-capabilities
 # reports as the revision.
-ARG UPSTREAM_VERSION=1.3.7
+ARG UPSTREAM_VERSION=1.3.8
 ARG ADAPTER_VERSION=dev
 
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \

@@ -51,7 +51,7 @@ class CheckVersions(unittest.TestCase):
         self.assertEqual(code, 0, out)
 
     def test_a_missing_revision_fails(self):
-        self.edit("versions.yaml", '    revision: "bbe9e044c2ae06af54b49e5ef042493eddb7e2b8"', '    upstream_tag: "v1.3.7"')
+        self.edit("versions.yaml", '    revision: "444ca949f2dcb3b83034d15f53429df7d69ff36f"', '    upstream_tag: "v1.3.8"')
         self.assert_fails_with("FAIL pysunspec2: revision '' is not a commit")
 
     def test_a_revision_that_is_not_a_commit_fails(self):
@@ -63,12 +63,12 @@ class CheckVersions(unittest.TestCase):
         self.assert_fails_with("FAIL cbsigma: lock 'adapters/cbsigma/go.sum.old' is not a file of this repository")
 
     def test_a_lock_without_the_version_fails(self):
-        self.edit("adapters/pysunspec2/requirements.txt", "pysunspec2==1.3.7", "pysunspec2==1.3.8")
-        self.assert_fails_with("FAIL pysunspec2: adapters/pysunspec2/requirements.txt does not pin version 1.3.7")
+        self.edit("adapters/pysunspec2/requirements.txt", "pysunspec2==1.3.8", "pysunspec2==1.3.9")
+        self.assert_fails_with("FAIL pysunspec2: adapters/pysunspec2/requirements.txt does not pin version 1.3.8")
 
     def test_a_wheel_hash_versions_yaml_does_not_record_fails(self):
-        self.edit("adapters/pysunspec2/requirements.txt", "sha256:4bc5029ac2ee", "sha256:0bc5029ac2ee")
-        self.assert_fails_with("FAIL pysunspec2: adapters/pysunspec2/requirements.txt has pysunspec2 1.3.7 sha256:0bc5029ac2ee")
+        self.edit("adapters/pysunspec2/requirements.txt", "sha256:ba5de9917ef2", "sha256:0a5de9917ef2")
+        self.assert_fails_with("FAIL pysunspec2: adapters/pysunspec2/requirements.txt has pysunspec2 1.3.8 sha256:0a5de9917ef2")
 
     def test_a_bundled_wheel_hash_versions_yaml_does_not_record_fails(self):
         self.edit("adapters/pysunspec2/requirements.txt", "sha256:c4451db6ba39", "sha256:04451db6ba39")

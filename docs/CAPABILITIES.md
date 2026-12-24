@@ -11,7 +11,7 @@
 | `serverFunctions` | Function codes the device answers with something other than exception 1 |
 | `baseAddresses` | What `scan` tries, in order |
 
-| | pysunspec2 1.3.7 | cbsigma (cB-Sigma sunspec v0.3.0, sunspec-sim v0.3.0) | otfabric (`own/go-sunspec`, not a reference) |
+| | pysunspec2 1.3.8 | cbsigma (cB-Sigma sunspec v0.3.0, sunspec-sim v0.3.0) | otfabric (`own/go-sunspec`, not a reference) |
 |---|---|---|---|
 | Independent engine | yes | yes | no |
 | Register encoding from values | pysunspec2 (`Device.get_mb`) | sunspec-sim (`Image.Add`, which is cB-Sigma sunspec's `device.Build`) | go-sunspec (`NewServer`) |

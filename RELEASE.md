@@ -3,6 +3,20 @@
 The `sunspec-interop-otfabric` image is not part of these releases. It has its own
 manual workflow and no releases (`own/go-sunspec/README.md`).
 
+## v0.3.2
+
+**Date:** 2026-12-24
+**Previous release:** v0.3.1
+
+### Changed
+
+- pysunspec2 1.3.7 to 1.3.8. The adapter is unchanged and every case has the same result. Upstream has no tag for 1.3.8, so `revision` in `versions.yaml` is the commit of its main branch that sets the version.
+- The base images (`debian:trixie-slim`, `golang:1.27.2-trixie`, `python:3.14.8-slim-trixie`) are pinned to their current digests.
+- `own/go-sunspec/` (not in this release) builds against go-sunspec v0.21.0 and go-modbus v1.35.1 locally; the image takes the latest go-sunspec release, as before.
+
+The container contract, the fixtures and the cases are unchanged; cB-Sigma sunspec v0.3.0 and sunspec-sim v0.3.0 stay.
+
+---
 ## v0.3.1
 
 **Date:** 2026-11-15

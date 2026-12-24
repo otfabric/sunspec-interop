@@ -10,7 +10,7 @@ This is test equipment. It is not a SunSpec implementation of its own, and a pas
 
 | Image | Stack | Roles |
 |-------|-------|-------|
-| `ghcr.io/otfabric/sunspec-interop-pysunspec2` | pysunspec2 1.3.7 (Python) | device, client |
+| `ghcr.io/otfabric/sunspec-interop-pysunspec2` | pysunspec2 1.3.8 (Python) | device, client |
 | `ghcr.io/otfabric/sunspec-interop-cbsigma` | cB-Sigma sunspec v0.3.0 (client) and sunspec-sim v0.3.0 (device), Go | device, client |
 
 pysunspec2 has no Modbus server. In the device role pysunspec2 encodes the register map from a fixture, and a small Modbus TCP layer of the adapter serves those registers. The SunSpec encoding is pysunspec2's; the transport is not, and is not what is under test ([docs/CAPABILITIES.md](docs/CAPABILITIES.md)). The cbsigma image is cB-Sigma's code on both sides, transport included.
